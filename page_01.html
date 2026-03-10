@@ -1,0 +1,1508 @@
+```html
+<!-- PAGE: 퍼미션 DB 판매 랜딩페이지 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>퍼미션 DB | 유클래스 랩 - 전화하면 받는 보험 설계사 전용 DB</title>
+  <meta name="description" content="결번·허수·중복 없는 퍼미션 DB. 접촉률과 체결률이 다릅니다. 불량 즉시 교체, 영업 스크립트·강의 무료 제공. 유클래스 랩에서 지금 신청하십시오.">
+  <meta name="keywords" content="보험DB, 퍼미션DB, 보험설계사DB, DB영업, 보험리드, 설계사DB구매, 유클래스랩">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --text-black: #1A1A1A;
+      --text-dark: #333333;
+      --text-gray: #666666;
+      --text-light: #999999;
+      --text-muted: #BCBCBC;
+      --bg-white: #FFFFFF;
+      --bg-light: #F5F5F5;
+      --bg-dark: #2D2D2D;
+      --bg-black: #1A1A1A;
+      --border-light: #E0E0E0;
+      --border-default: #D0D0D0;
+      --placeholder-bg: #E0E0E0;
+      --placeholder-icon: #BCBCBC;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', sans-serif;
+      color: var(--text-gray);
+      line-height: 1.6;
+      background: var(--bg-white);
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; font-family: inherit; background: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 버튼 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary {
+      background: var(--text-black);
+      color: #FFFFFF;
+      border: 1px solid var(--text-black);
+    }
+    .btn-secondary {
+      background: var(--bg-white);
+      color: var(--text-black);
+      border: 1px solid var(--border-default);
+    }
+    .btn-lg {
+      padding: 18px 36px;
+      font-size: 17px;
+    }
+
+    /* 섹션 공통 */
+    .section-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-black);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-gray);
+      line-height: 1.7;
+      max-width: 600px;
+    }
+    .text-center { text-align: center; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    .img-placeholder {
+      background: var(--placeholder-bg);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .img-placeholder svg {
+      color: var(--placeholder-icon);
+      width: 48px;
+      height: 48px;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-box svg {
+      width: 24px;
+      height: 24px;
+      color: var(--text-dark);
+    }
+
+    .microcopy {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+
+    /* ==========================================
+       헤더
+       ========================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      transition: all 0.3s;
+    }
+    .nav.scrolled {
+      padding: 8px 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-black);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--text-black);
+    }
+    .nav-hamburger {
+      display: none;
+      width: 32px;
+      height: 32px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-black);
+      transition: all 0.3s;
+    }
+    .nav-mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 24px;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .nav-mobile-menu.is-open {
+      display: flex;
+    }
+    .nav-mobile-menu a {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-dark);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* ==========================================
+       섹션 1: 히어로
+       ========================================== */
+    .hero-fullscreen {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--bg-dark);
+      padding: 120px 24px 80px;
+    }
+    .hero-bg-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-bg-placeholder svg {
+      width: 64px;
+      height: 64px;
+      color: rgba(255,255,255,0.2);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-content .section-title {
+      font-size: 48px;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+    }
+    .hero-content .section-desc {
+      font-size: 18px;
+      color: rgba(255,255,255,0.8);
+      margin: 0 auto 32px;
+      max-width: 640px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+    .hero-content .btn-primary {
+      background: #FFFFFF;
+      color: var(--text-black);
+      border-color: #FFFFFF;
+    }
+
+    /* ==========================================
+       섹션 2: 문제 공감
+       ========================================== */
+    .problem-section {
+      padding: 80px 0;
+      background: var(--bg-white);
+    }
+    .problem-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 48px;
+    }
+    .problem-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .problem-card {
+      display: flex;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+    .problem-card .icon-box {
+      width: 56px;
+      height: 56px;
+    }
+    .problem-card .icon-box svg {
+      width: 28px;
+      height: 28px;
+    }
+    .problem-card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 4px;
+    }
+    .problem-card-desc {
+      font-size: 14px;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+    .problem-summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      background: var(--bg-light);
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* ==========================================
+       섹션 3: 차별점
+       ========================================== */
+    .solution-section {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+    .comparison-table {
+      margin: 48px 0;
+      overflow-x: auto;
+    }
+    .comparison-table table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .comparison-table th,
+    .comparison-table td {
+      padding: 16px 24px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .comparison-table th {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .comparison-table td {
+      font-size: 15px;
+      color: var(--text-gray);
+    }
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+    .feature-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .feature-card {
+      padding: 32px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+    .feature-card .icon-box {
+      margin-bottom: 20px;
+    }
+    .feature-card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+    .feature-card-desc {
+      font-size: 15px;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+
+    /* ==========================================
+       섹션 4: 데이터 증거
+       ========================================== */
+    .stats-section {
+      padding: 80px 0;
+      background: var(--bg-white);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .stat-card {
+      text-align: center;
+      padding: 32px 24px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+    .comparison-chart {
+      margin-top: 48px;
+      padding: 32px;
+      background: var(--bg-light);
+      border-radius: var(--radius-md);
+    }
+    .chart-row {
+      margin-bottom: 24px;
+    }
+    .chart-row:last-child {
+      margin-bottom: 0;
+    }
+    .chart-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .chart-bars {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .chart-bar {
+      height: 32px;
+      background: var(--bg-dark);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .chart-bar.competitor {
+      background: var(--border-default);
+      color: var(--text-gray);
+    }
+
+    /* ==========================================
+       섹션 5: 상품 라인업
+       ========================================== */
+    .pricing-section {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .pricing-card {
+      position: relative;
+      padding: 40px 32px;
+      background: var(--bg-white);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .pricing-card.featured {
+      border-color: var(--text-black);
+    }
+    .pricing-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text-black);
+      color: #FFFFFF;
+      padding: 4px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pricing-tier {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 16px;
+    }
+    .pricing-price {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+    .pricing-features {
+      margin: 24px 0;
+      text-align: left;
+    }
+    .pricing-features li {
+      display: flex;
+      gap: 8px;
+      padding: 8px 0;
+      font-size: 14px;
+      color: var(--text-gray);
+    }
+    .pricing-features li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-dark);
+      flex-shrink: 0;
+    }
+    .pricing-guide {
+      margin-top: 40px;
+      padding: 24px;
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: 15px;
+      color: var(--text-gray);
+    }
+
+    /* ==========================================
+       섹션 6: 부가 혜택
+       ========================================== */
+    .benefits-section {
+      padding: 80px 0;
+      background: var(--bg-white);
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .benefit-card {
+      padding: 32px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+    .benefit-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+    .benefit-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+    .benefit-desc {
+      font-size: 15px;
+      color: var(--text-gray);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .benefit-detail {
+      font-size: 13px;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* ==========================================
+       섹션 7: 후기
+       ========================================== */
+    .testimonial-section {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+    .testimonial-slider {
+      position: relative;
+      margin-top: 48px;
+      overflow: hidden;
+    }
+    .testimonial-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 16px;
+    }
+    .testimonial-card {
+      min-width: 360px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      padding: 32px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+    .testimonial-profile {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--placeholder-bg);
+    }
+    .testimonial-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-black);
+    }
+    .testimonial-role {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    .testimonial-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+      padding: 20px 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .testimonial-stat-label {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+    .testimonial-stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-black);
+    }
+    .testimonial-quote {
+      font-size: 15px;
+      color: var(--text-gray);
+      line-height: 1.7;
+      font-style: italic;
+    }
+    .testimonial-placeholder {
+      text-align: center;
+      padding: 60px 32px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      color: var(--text-light);
+      font-size: 15px;
+    }
+
+    /* ==========================================
+       섹션 8: 프로세스
+       ========================================== */
+    .process-section {
+      padding: 80px 0;
+      background: var(--bg-white);
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .process-step {
+      text-align: center;
+    }
+    .step-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .step-icon-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--bg-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .step-icon-wrap svg {
+      width: 28px;
+      height: 28px;
+      color: var(--text-dark);
+    }
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-gray);
+      line-height: 1.5;
+    }
+
+    /* ==========================================
+       섹션 9: 신뢰 보강
+       ========================================== */
+    .trust-section {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+    .trust-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 48px;
+    }
+    .trust-image {
+      aspect-ratio: 1/1;
+    }
+    .trust-content .section-desc {
+      max-width: none;
+      margin-bottom: 24px;
+    }
+    .trust-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .trust-stat {
+      padding: 16px;
+      background: var(--bg-white);
+      border-radius: var(--radius-sm);
+    }
+    .trust-stat-label {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+    .trust-stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-black);
+    }
+
+    /* ==========================================
+       섹션 10: FAQ
+       ========================================== */
+    .faq-section {
+      padding: 80px 0;
+      background: var(--bg-white);
+    }
+    .faq-list {
+      max-width: 800px;
+      margin: 48px auto 0;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-black);
+      text-align: left;
+    }
+    .faq-question svg {
+      width: 20px;
+      height: 20px;
+      color: var(--text-light);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+    .faq-item.is-open .faq-question svg {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 0 20px;
+      font-size: 15px;
+      color: var(--text-gray);
+      line-height: 1.7;
+    }
+    .faq-item.is-open .faq-answer {
+      display: block;
+    }
+
+    /* ==========================================
+       섹션 11: 최종 CTA
+       ========================================== */
+    .final-cta {
+      padding: 80px 0;
+      background: var(--bg-dark);
+    }
+    .final-cta .section-title {
+      color: #FFFFFF;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 16px;
+    }
+    .final-cta .section-desc {
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      margin: 0 auto 48px;
+    }
+    .application-form {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 48px;
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+    .form-label .required {
+      color: #E53E3E;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-dark);
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--text-dark);
+    }
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--text-black);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .form-submit:hover {
+      opacity: 0.85;
+    }
+    .form-microcopy {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    .alt-contact {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 15px;
+    }
+    .alt-contact a {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* ==========================================
+       푸터
+       ========================================== */
+    .footer {
+      padding: 60px 0 32px;
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-light);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .footer-brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 12px;
+    }
+    .footer-brand-desc {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .footer-info {
+      font-size: 13px;
+      color: var(--text-gray);
+      line-height: 1.8;
+    }
+    .footer-col-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--text-light);
+      padding: 4px 0;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-bottom a {
+      color: var(--text-muted);
+      margin-left: 16px;
+    }
+
+    /* TOP 버튼 */
+    .top-button {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      background: var(--text-black);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 99;
+    }
+    .top-button.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .top-button:hover {
+      opacity: 0.85;
+    }
+
+    /* ==========================================
+       반응형
+       ========================================== */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-hamburger {
+        display: flex;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .hero-content .section-title {
+        font-size: 32px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .problem-inner,
+      .trust-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .feature-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-card {
+        min-width: 300px;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .application-form {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="page_01.html" class="nav-logo">유클래스 랩</a>
+        <nav class="nav-links">
+          <a href="#section-3">차별점</a>
+          <a href="#section-4">성과 데이터</a>
+          <a href="#section-5">상품 구성</a>
+          <a href="#section-7">후기</a>
+          <a href="#section-11">신청하기</a>
+        </nav>
+        <button class="nav-hamburger" aria-label="메뉴">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile-menu">
+      <a href="#section-3">차별점</a>
+      <a href="#section-4">성과 데이터</a>
+      <a href="#section-5">상품 구성</a>
+      <a href="#section-7">후기</a>
+      <a href="#section-11">신청하기</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 섹션 1: 히어로 -->
+    <section class="hero-fullscreen">
+      <div class="hero-bg-placeholder">
+        <i data-lucide="image"></i>
+      </div>
+      <div class="hero-content">
+        <h1 class="section-title">결번, 허수, 돌려막기<br>그 DB에 또 돈 태우시겠습니까</h1>
+        <p class="section-desc">전화하면 실제로 받고, 보험 이야기를 꺼내도 끊지 않는 DB. 유클래스 랩 퍼미션 DB가 그 차이를 증명합니다.</p>
+        <div class="hero-buttons">
+          <a href="#section-11" class="btn btn-primary btn-lg">DB 신청하기</a>
+        </div>
+        <p class="microcopy" style="color:rgba(255,255,255,0.6); margin-top:16px;">월 공급 수량 한정 — 선착순 마감 [클라이언트 확인 필요: 실제 월 공급 한도 수량]</p>
+      </div>
+    </section>
+
+    <!-- 섹션 2: 문제 공감 -->
+    <section class="problem-section">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">DB 100건 사서 30건이 결번,<br>남은 70건 중 받는 사람은 절반</h2>
+          <p class="section-desc mx-auto">DB 탓인지 내 실력 탓인지 헷갈리셨다면, 이 구조를 보십시오.</p>
+        </div>
+
+        <div class="problem-inner">
+          <div class="problem-cards">
+            <div class="problem-card">
+              <div class="icon-box">
+                <i data-lucide="phone-off"></i>
+              </div>
+              <div>
+                <p class="problem-card-title">결번·공번</p>
+                <p class="problem-card-desc">수집한 지 수개월 된 DB, 번호가 바뀌거나 해지된 상태 그대로 팔립니다</p>
+              </div>
+            </div>
+
+            <div class="problem-card">
+              <div class="icon-box">
+                <i data-lucide="copy"></i>
+              </div>
+              <div>
+                <p class="problem-card-title">중복 판매</p>
+                <p class="problem-card-desc">같은 DB를 여러 설계사에게 동시에 넘기는 업체가 대부분입니다</p>
+              </div>
+            </div>
+
+            <div class="problem-card">
+              <div class="icon-box">
+                <i data-lucide="gift"></i>
+              </div>
+              <div>
+                <p class="problem-card-title">인센티브형 저관여 DB</p>
+                <p class="problem-card-desc">경품·이벤트에 응모만 한 사람입니다. 보험에 관심이 있는 게 아닙니다</p>
+              </div>
+            </div>
+
+            <div class="problem-card">
+              <div class="icon-box">
+                <i data-lucide="calendar-off"></i>
+              </div>
+              <div>
+                <p class="problem-card-title">에이징된 리드</p>
+                <p class="problem-card-desc">신청한 지 한 달이 넘은 DB를 '신규'라고 보내는 구조입니다</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="problem-summary">
+              문제는 설계사의 화법이 아닙니다.<br>처음부터 받을 사람이 아닌 DB를 사고 있는 겁니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 3: 차별점 -->
+    <section id="section-3" class="solution-section">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">어디서, 어떻게 모은 DB인지<br>전부 공개합니다</h2>
+          <p class="section-desc mx-auto">숨길 게 없으니 보여드립니다. 퍼미션 DB의 수집 경로와 품질 관리 기준입니다.</p>
+        </div>
+
+        <div class="comparison-table">
+          <table>
+            <thead>
+              <tr>
+                <th>항목</th>
+                <th>일반 DB 업체</th>
+                <th>유클래스 랩 퍼미션 DB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>수집 방식</strong></td>
+                <td>경품·이벤트·제3자 위탁</td>
+                <td>[클라이언트 확인 필요: 구체적 수집 경로]</td>
+              </tr>
+              <tr>
+                <td><strong>중복 관리</strong></td>
+                <td>동일 DB 다수에게 판매</td>
+                <td>[클라이언트 확인 필요: 중복 필터링 방식]</td>
+              </tr>
+              <tr>
+                <td><strong>신선도</strong></td>
+                <td>수집 후 수주~수개월 경과</td>
+                <td>[클라이언트 확인 필요: DB 배포까지 평균 소요 시간]</td>
+              </tr>
+              <tr>
+                <td><strong>등급 분류</strong></td>
+                <td>무등급 일괄 배포</td>
+                <td>관심도·유입 경로별 등급 분류</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="feature-cards">
+          <div class="feature-card">
+            <div class="icon-box">
+              <i data-lucide="shield-check"></i>
+            </div>
+            <h3 class="feature-card-title">퍼미션 기반 수집</h3>
+            <p class="feature-card-desc">[클라이언트 확인 필요: 구체적 수집 채널과 방식 설명]</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-box">
+              <i data-lucide="filter"></i>
+            </div>
+            <h3 class="feature-card-title">중복 필터링</h3>
+            <p class="feature-card-desc">[클라이언트 확인 필요: 중복 차단 시스템 구체 내용]</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-box">
+              <i data-lucide="layers"></i>
+            </div>
+            <h3 class="feature-card-title">등급 분류 체계</h3>
+            <p class="feature-card-desc">[클라이언트 확인 필요: 등급 분류 기준과 카테고리]</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-box">
+              <i data-lucide="refresh-cw"></i>
+            </div>
+            <h3 class="feature-card-title">불량 즉시 교체</h3>
+            <p class="feature-card-desc">결번, 중복, 미신청 DB 확인 즉시 100% 교체</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 4: 데이터 증거 -->
+    <section id="section-4" class="stats-section">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">접촉률부터 체결률까지,<br>모든 지표가 다릅니다</h2>
+          <p class="section-desc mx-auto">일반 DB와 유클래스 랩 퍼미션 DB의 실제 퍼널 데이터를 비교하십시오.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">[클라이언트 확인 필요]</div>
+            <div class="stat-label">접촉률</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">[클라이언트 확인 필요]</div>
+            <div class="stat-label">TA 전환율</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">[클라이언트 확인 필요]</div>
+            <div class="stat-label">체결률</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number">[클라이언트 확인 필요]</div>
+            <div class="stat-label">설계사 평균 ROI</div>
+          </div>
+        </div>
+
+        <div class="comparison-chart">
+          <div class="chart-row">
+            <div class="chart-label">일반 DB vs 유클래스 랩 접촉률</div>
+            <div class="chart-bars">
+              <div class="chart-bar competitor" style="width:30%;">[클라이언트 확인 필요]</div>
+              <div class="chart-bar" style="width:70%;">[클라이언트 확인 필요]</div>
+            </div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-label">일반 DB vs 유클래스 랩 체결률</div>
+            <div class="chart-bars">
+              <div class="chart-bar competitor" style="width:25%;">[클라이언트 확인 필요]</div>
+              <div class="chart-bar" style="width:75%;">[클라이언트 확인 필요]</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="microcopy" style="text-align:center; margin-top:24px;">위 데이터는 [클라이언트 확인 필요: 데이터 집계 기간 및 산출 기준]의 실제 사용 설계사 데이터를 기반으로 산출되었습니다.</p>
+      </div>
+    </section>
+
+    <!-- 섹션 5: 상품 라인업 -->
+    <section id="section-5" class="pricing-section">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">DB도 등급이 있습니다.<br>목표에 맞게 고르십시오</h2>
+          <p class="section-desc mx-auto">유입 경로, 고객 관심도, 신선도에 따라 등급이 나뉩니다. 각 등급의 특성과 가격을 확인하십시오.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-tier">[클라이언트 확인 필요: 등급명]</div>
+            <div class="pricing-price">[클라이언트 확인 필요: 가격]</div>
+            <ul class="pricing-features">
+              <li><i data-lucide="check"></i><span>유입 경로: [클라이언트 확인 필요]</span></li>
+              <li><i data-lucide="check"></i><span>고객 특성: [클라이언트 확인 필요]</span></li>
+              <li><i data-lucide="check"></i><span>추천 대상: [클라이언트 확인 필요]</span></li>
+            </ul>
+            <a href="#section-11" class="btn btn-secondary" style="width:100%;">이 등급 신청하기</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <div class="pricing-badge">BEST</div>
+            <div class="pricing-tier">[클라이언트 확인 필요: 등급명]</div>
+            <div class="pricing-price">[클라이언트 확인 필요: 가격]</div>
+            <ul class="pricing-features">
+              <li><i data-lucide="check"></i><span>유입 경로: [클라이언트 확인 필요]</span></li>
+              <li><i data-lucide="check"></i><span>고객 특성: [클라이언트 확인 필요]</span></li>
+              <li><i data-lucide="check"></i><span>추천 대상: [클라이언트 확인 필요]</span></li>
+            </ul>
+            <a href="#section-11" class="btn btn-primary" style="width:100%;">이 등급 신청하기</a>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-tier">[클라이언트 확인 필요: 등급명]</div>
+            <div class="pricing-price">[클라이언트 확인 필요: 가격]</div>
+            <ul class="pricing-features">
+              <li><i data-lucide="check"></i><span>유입 경로: [클라이언트 확인 필요]</span></li>
+              <li><i data-lucide="check"></i><span>고객 특성: [클라이언트 확인 필요]</span></li>
+              <li><i data-lucide="check"></i><span>추천 대상: [클라이언트 확인 필요]</span></li>
+            </ul>
+            <a href="#section-11" class="btn btn-secondary" style="width:100%;">이 등급 신청하기</a>
+          </div>
+        </div>
+
+        <div class="pricing-guide">
+          어떤 등급이 맞는지 모르시겠다면, 신청 폼에 '상담 희망'으로 체크해 주십시오. 담당자가 영업 스타일에 맞는 등급을 안내드립니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 6: 부가 혜택 -->
+    <section class="benefits-section">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">DB만 드리는 게 아닙니다</h2>
+          <p class="section-desc mx-auto">구매하시면 이 모든 것을 함께 받으실 수 있습니다.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">🎓</div>
+            <h3 class="benefit-title">DB 영업 마스터 클래스 무료 수강 (VOD)</h3>
+            <p class="benefit-desc">다른 곳에서 수백만 원 주고 배우는 영업 기술을 무료로 전부 열어 드립니다.</p>
+            <p class="benefit-detail">[클라이언트 확인 필요: 강의 수·총 시간·강사 이력 등 구체 정보]</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">📋</div>
+            <h3 class="benefit-title">구매 DB 맞춤형 '골든 스크립트'</h3>
+            <p class="benefit-desc">구매하신 DB 성격에 딱 맞는 첫 콜 대본을 함께 드립니다.</p>
+            <p class="benefit-detail">[클라이언트 확인 필요: 스크립트 종류·분량 등 구체 정보]</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">🔄</div>
+            <h3 class="benefit-title">불량 DB 100% 즉시 교체</h3>
+            <p class="benefit-desc">결번, 중복, 미신청 DB는 확인되는 대로 바로 교체해 드립니다.</p>
+            <p class="benefit-detail">[클라이언트 확인 필요: 교체 신청 기한·절차 등 구체 정책]</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">💬</div>
+            <h3 class="benefit-title">1:1 거절 대응 단톡방 입장권</h3>
+            <p class="benefit-desc">현장에서 막히는 거절 상황, 단톡방에 질문하면 전문가가 직접 답변드립니다.</p>
+            <p class="benefit-detail">[클라이언트 확인 필요: 운영 인력·응답 시간 등]</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">📊</div>
+            <h3 class="benefit-title">월간 리모델링 사례집 & 상담 키트 (PDF)</h3>
+            <p class="benefit-desc">요즘 가장 잘 팔리는 담보 구성안과 고객 설득용 시각 자료를 매달 보내드립니다.</p>
+            <p class="benefit-detail">[클라이언트 확인 필요: 기존 발행 호수·샘플 여부 등]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 7: 후기 -->
+    <section id="section-7" class="testimonial-section">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">전환한 설계사들의<br>실제 숫자입니다</h2>
+          <p class="section-desc mx-auto">기존 DB를 쓸 때와 유클래스 랩 DB로 바꾼 뒤, 무엇이 달라졌는지 직접 확인하십시오.</p>
+        </div>
+
+        <!-- 후기가 있는 경우 -->
+        <!-- <div class="testimonial-slider">
+          <div class="testimonial-track">
+            <div class="testimonial-card">
+              <div class="testimonial-profile">
+                <div class="testimonial-avatar"></div>
+                <div>
+                  <div class="testimonial-name">[클라이언트 확인 필요: 이니셜]</div>
+                  <div class="testimonial-role">[클라이언트 확인 필요: 경력/소속]</div>
+                </div>
+              </div>
+              <div class="testimonial-stats">
+                <div>
+                  <div class="testimonial-stat-label">BEFORE</div>
+                  <div class="testimonial-stat-value">[클라이언트 확인 필요]</div>
+                </div>
+                <div>
+                  <div class="testimonial-stat-label">AFTER</div>
+                  <div class="testimonial-stat-value">[클라이언트 확인 필요]</div>
+                </div>
+              </div>
+              <p class="testimonial-quote">[클라이언트 확인 필요: 설계사 직접 코멘트]</p>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- 후기가 아직 없는 경우 -->
+        <div class="testimonial-placeholder">
+          [클라이언트 확인 필요: 후기 수집 계획. 후기 미보유 시 이 섹션은 런칭 후 추가 가능하도록 설계]
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 8: 프로세스 -->
+    <section class="process-section">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">신청 방법</h2>
+          <p class="section-desc mx-auto">복잡한 절차 없이 빠르게 진행됩니다.</p>
+        </div>
+
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="step-number">STEP 01</div>
+            <div class="step-icon-wrap">
+              <i data-lucide="edit"></i>
+            </div>
+            <div class="step-title">DB 신청하기</div>
+            <p class="step-desc">아래 신청서를 작성해 주십시오.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">STEP 02</div>
+            <div class="step-icon-wrap">
+              <i data-lucide="phone"></i>
+            </div>
+            <div class="step-title">담당자 안내 연락</div>
+            <p class="step-desc">영업일 기준 24시간 내 연락드립니다.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">STEP 03</div>
+            <div class="step-icon-wrap">
+              <i data-lucide="credit-card"></i>
+            </div>
+            <div class="step-title">DB 금액 입금</div>
+            <p class="step-desc">안내받은 계좌로 결제 금액을 입금하십시오.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">STEP 04</div>
+            <div class="step-icon-wrap">
+              <i data-lucide="check-circle"></i>
+            </div>
+            <div class="step-title">입금 확인 및 확정</div>
+            <p class="step-desc">입금 확인 후 주문 확정을 안내드립니다.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">STEP 05</div>
+            <div class="step-icon-wrap">
+              <i data-lucide="package"></i>
+            </div>
+            <div class="step-title">DB 배포</div>
+            <p class="step-desc">영업일 기준 1~2일 내 DB + 스크립트 + 강의를 발송합니다.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">STEP 06</div>
+            <div class="step-icon-wrap">
+              <i data-lucide="refresh-cw"></i>
+            </div>
+            <div class="step-title">DB A/S</div>
+            <p class="step-desc">불량 DB 발생 시 즉시 교체해 드립니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 9: 신뢰 보강 -->
+    <section class="trust-section">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">DB를 만드는 쪽과 쓰는 쪽,<br>양쪽을 모두 압니다</h2>
+          <p class="section-desc mx-auto">유클래스 랩은 보험 영업 현장과 DB 마케팅, 두 영역 모두에서 경험을 쌓은 팀이 운영합니다.</p>
+        </div>
+
+        <div class="trust-inner">
+          <div class="trust-image img-placeholder">
+            <i data-lucide="image"></i>
+          </div>
+          <div class="trust-content">
+            <p class="section-desc">대부분의 DB 업체는 마케팅만 압니다. 설계사가 DB를 받아서 어떻게 전화하고, 어디서 막히고, 왜 체결이 안 되는지 모릅니다. 유클래스 랩은 보험 영업 현장 경험과 DB 생성·마케팅 기술을 동시에 갖추고 있기 때문에, DB 품질의 기준 자체가 다릅니다.</p>
+            
+            <p class="section-desc">[클라이
